@@ -1,0 +1,15 @@
+# Illustrative / Sanitized — Not Production Configuration
+# Replace placeholders and validate permissions and lifecycle settings.
+[Unit]
+Description=Illustrative independent NGINX storage service
+After=network.target
+
+[Service]
+Type=simple
+RuntimeDirectory=nginx-example-b
+ExecStartPre=<NGINX_BINARY> -t -c <STORAGE_B_CONFIG>
+ExecStart=<NGINX_BINARY> -c <STORAGE_B_CONFIG> -g "daemon off;"
+KillSignal=SIGQUIT
+
+[Install]
+WantedBy=multi-user.target
